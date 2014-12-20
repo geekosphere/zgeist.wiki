@@ -9,5 +9,22 @@ For each delegated url a `item.url_delegated` event is created.
 
 | Name      | Type | Description
 | --------- | ---- | -------------------
-| `item_id` | int  | The id of an existing item the urls are added to.
+| `item_id` | int  | The id of an existing item.
 | `urls`    | list | List of URLs.
+
+## `url.generic`
+
+Fetch magic numbers to determine the file type and proceed.
+
+In order to determine the type of a generic url the first few bytes are loaded and observed to include either one of the supported magic numbers (aka the file signature) or only valid latin1/utf-8 codepoints.
+
+In case a valid file signature was found the corresponding task is scheduled. The signatures and tasks are defined in the task.file module (in the FileTasks class).
+
+In case only valid ascii/utf-8 was found it is assumed that the url is a regular website in which case the `web.download`(?) task is scheduled.
+
+### Parameters:
+
+| Name      | Type   | Description
+| --------- | ------ | -------------------
+| `item_id` | int    | The id of an existing item.
+| `url`     | string | a URL
