@@ -1,4 +1,4 @@
-## url.discover
+## `url.discover`
 
 This public task is created for submitted urls, the urls are delegated to other tasks based on the url alone, for instance a url of the `youtube.com` domain is delegated to the `url.youtube` task.
 If no suitable task was found the url is delegated to the `url.generic` task.
