@@ -1,16 +1,13 @@
 ## `url.discover`
 
-This public task is created for submitted urls, the urls are delegated to other tasks based on the url alone, for instance a url of the `youtube.com` domain is delegated to the `url.youtube` task.
-If no suitable task was found the url is delegated to the `url.generic` task.
+The entrypoint for submitted urls, each url is delegated to a url specific task. If no suitable task was found the url is delegated to the `url.generic` task.
 
-For each delegated url a `item.url_delegated` event is created.
+### Signature
 
-### Parameters:
-
-| Name      | Type | Description
-| --------- | ---- | -------------------
-| `item_id` | int  | The id of an existing item.
-| `urls`    | list | List of URLs.
+Name | Type | Description
+---- | ---- | ----
+`item_id` | `int` | The id of an item. It must exist.
+`urls` | `*list` | List of URLs.
 
 ## `url.generic`
 
@@ -28,3 +25,18 @@ In case only valid ascii/utf-8 was found it is assumed that the url is a regular
 | --------- | ------ | -------------------
 | `item_id` | int    | The id of an existing item.
 | `url`     | string | a URL
+
+## `image.discover`
+
+Image processing, it validates and collects metadata about the image. Then schedules storing the image at their final destination.
+
+### Signature
+
+Name | Type | Description
+---- | ---- | ----
+`item_id` | `int` | The id of an item. It must exist.
+`tempfile` | `string` | Absolute path to a temporary image file.
+`mimetype` | `string` | Detected mimetype of the file.
+`url` | `string` | Url this file was downloaded from.
+`upload` | `string` | Original upload filename.
+
