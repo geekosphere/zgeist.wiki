@@ -35,7 +35,7 @@ Image processing, it validates and collects metadata about the image. Then sched
 Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item. It must exist.
-`tempfile` | `string` | Absolute path to a temporary image file.
+`data.tempfile` | `string` | Absolute path to a temporary image file.
 `mimetype` | `string` | Detected mimetype of the file.
 `url` | `string` | Url this file was downloaded from.
 `upload` | `string` | Original upload filename.
