@@ -41,7 +41,6 @@ Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item.
 `tempfile` | `string` | Absolute path to a temporary file.
-`data` | `dict` |
 `data.url` | `string` | Download Url.
 `data.upload` | `string` | Original upload filename.
 
