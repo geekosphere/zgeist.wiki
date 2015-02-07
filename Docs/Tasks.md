@@ -31,6 +31,20 @@ Name | Type | Description
 `item_id` | `int` | The id of an item.
 `url` | `string` | A URL.
 
+## `file.discover`
+
+Validates the type and size of a temporary file, it delegates based on mimetype. Images proceed to `image.discover`.
+
+### Signature
+
+Name | Type | Description
+---- | ---- | ----
+`item_id` | `int` | The id of an item.
+`tempfile` | `string` | Absolute path to a temporary file.
+`data` | `dict` |
+`data.url` | `string` | Download Url.
+`data.upload` | `string` | Original upload filename.
+
 ## `image.discover`
 
 Image processing, it validates and collects metadata about the image. Then schedules storing the image at their final destination.
