@@ -1,30 +1,35 @@
 ## `url.discover`
 
-The entrypoint for submitted urls, each url is delegated to a url specific task. If no suitable task was found the url is delegated to the `url.generic` task.
+The entrypoint for submitted urls, each url is delegated to a url specific task. If no suitable task was found the url is delegated to the `url.generic` task. If the url is invalid it is discarded.
 
 ### Signature
 
 Name | Type | Description
 ---- | ---- | ----
-`item_id` | `int` | The id of an item. It must exist.
-`urls` | `*list` | List of URLs.
+`item_id` | `int` | The id of an item.
+`urls` | `list` | List of urls.
 
 ## `url.generic`
 
-Fetch magic numbers to determine the file type and proceed.
+Called for a unspecified url, it determines the type of the URL by loading only the first few bytes, those are then used to match against magic numbers (file signatures) of accepted filetypes. In which case it delegates the url to `url.download`.
 
-In order to determine the type of a generic url the first few bytes are loaded and observed to include either one of the supported magic numbers (aka the file signature) or only valid latin1/utf-8 codepoints.
+### Signature
 
-In case a valid file signature was found the corresponding task is scheduled. The signatures and tasks are defined in the task.file module (in the FileTasks class).
+Name | Type | Description
+---- | ---- | ----
+`item_id` | `int` | The id of an item.
+`url` | `string` | A URL.
 
-In case only valid ascii/utf-8 was found it is assumed that the url is a regular website in which case the `web.download`(?) task is scheduled.
+## `url.download`
 
-### Parameters:
+Downloads a URL to a temporary destination then delegates to `file.discover`.
 
-| Name      | Type   | Description
-| --------- | ------ | -------------------
-| `item_id` | int    | The id of an existing item.
-| `url`     | string | a URL
+### Signature
+
+Name | Type | Description
+---- | ---- | ----
+`item_id` | `int` | The id of an item.
+`url` | `string` | A URL.
 
 ## `image.discover`
 
