@@ -34,6 +34,7 @@ Name | Type | Description
 ## `file.discover`
 
 Validates the type and size of a temporary file, it delegates based on mimetype. Images proceed to `image.discover`.
+If a tempfile fails validation a error is logged and the tempfile deleted.
 
 ### Signature
 
