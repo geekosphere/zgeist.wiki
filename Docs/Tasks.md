@@ -33,15 +33,14 @@ Name | Type | Description
 
 ## `file.discover`
 
-Validates the type and size of a temporary file, it delegates based on mimetype. Images proceed to `image.discover`.
-If a tempfile fails validation a error is logged and the tempfile deleted.
+Validates the type and size of a temporary file, it delegates based on mimetype. Images proceed to `image.discover`. If it fails validation a error is logged and the tempfile deleted.
 
 ### Signature
 
 Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item.
-`tempfiles` | `list` | List of absolute paths to a temporary files.
+`tempfile` | `string` | List of absolute paths to a temporary files.
 `data.url` | `string` | Download Url. (optional)
 `data.upload` | `string` | Original upload filename. (optional)
 
