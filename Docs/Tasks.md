@@ -40,9 +40,9 @@ Validates the type and size of a temporary file, it delegates based on mimetype.
 Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item.
-`tempfile` | `string` | Absolute path to a temporary file.
-`data.url` | `string` | Download Url.
-`data.upload` | `string` | Original upload filename.
+`tempfiles` | `list` | List of absolute paths to a temporary files.
+`data.url` | `string` | Download Url. (optional)
+`data.upload` | `string` | Original upload filename. (optional)
 
 ## `image.discover`
 
@@ -53,8 +53,8 @@ Image processing, it validates and collects metadata about the image. Then sched
 Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item. It must exist.
-`data.tempfile` | `string` | Absolute path to a temporary image file.
-`mimetype` | `string` | Detected mimetype of the file.
-`url` | `string` | Url this file was downloaded from.
-`upload` | `string` | Original upload filename.
+`tempfile` | `string` | Absolute path to a temporary image file.
+`data.mimetype` | `string` | Detected mimetype of the file.
+`data.url` | `string` | Url this file was downloaded from.
+`data.upload` | `string` | Original upload filename.
 
