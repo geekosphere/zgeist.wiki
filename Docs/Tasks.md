@@ -1,13 +1,13 @@
 ## `url.discover`
 
-The entrypoint for submitted urls, each url is delegated to a url specific task. If no suitable task was found the url is delegated to the `url.generic` task. If the url is invalid it is discarded.
+Delegate url to a subtask by its domain or by a regexp. In case no matching task was found the `url.generic` task is run. If the url is invalid it is discarded.
 
 ### Signature
 
 Name | Type | Description
 ---- | ---- | ----
 `item_id` | `int` | The id of an item.
-`urls` | `list` | List of urls.
+`url` | `string` | URL.
 
 ## `url.generic`
 
